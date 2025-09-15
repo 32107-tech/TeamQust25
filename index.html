@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CafeBoardGame • Family Org Tasking + Evaluation + Payroll</title>
+<style>
+  :root{
+    --bg:#f6f8fc; --card:#fff; --ink:#0b1b2b; --muted:#64748b; --brand:#2563eb; --ok:#16a34a; --warn:#f59e0b; --danger:#ef4444; --line:#e6eefb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,"Noto Sans Thai",system-ui,-apple-system; background:var(--bg); color:var(--ink)}
+  .wrap{max-width:1180px;margin:18px auto;padding:12px}
+  header{display:flex;gap:12px;align-items:center}
+  .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#60a5fa);display:grid;place-items:center;color:#fff;font-weight:800}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 10px 24px rgba(16,24,40,.05)}
+  .grid{display:grid;grid-template-columns:360px 1fr;gap:12px;margin-top:12px}
+  @media (max-width:1000px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  input,select,textarea,button{font:inherit}
+  input,select,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:#fbfdff}
+  textarea{min-height:96px}
+  button{padding:8px 10px;border-radius:8px;border:0;background:var(--brand);color:#fff;cursor:pointer}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .hr{height:1px;background:var(--line);margin:12px 0}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .pill{display:inline-block;padding:6px 8px;border-radius:999px;background:#eef6ff;border:1px solid var(--line);font-size:12px}
+  .log{max-height:280px;overflow:auto;padding:8px;border-radius:8px;border:1px dashed var(--line);background:#fbfdff}
+  .task{border:1px solid var(--line);padding:8px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff)}
+  .ok{color:var(--ok);font-weight:700}
+  .danger{color:var(--danger);font-weight:700}
+  .warn{color:var(--warn);font-weight:700}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:8px;border-bottom:1px solid #eef3ff;text-align:left;font-size:14px}
+  .ibox{border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px;margin-bottom:8px}
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media (max-width:640px){.kpi{grid-template-columns:1fr}}
+  .right{display:flex;justify-content:space-between;align-items:center}
+  .badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#eef6ff;border:1px solid var(--line);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- header + login & dashboard layout ตามโค้ดเดิมของคุณ -->
+  <!-- ใส่ HTML ของ dashboard ทั้งหมดตรงนี้ (เหมือนโค้ดเดิม) -->
+</div>
+
+<script>
+/* ====== Helpers & Storage ====== */
+const $ = id => document.getElementById(id);
+const LS = (k,v)=> v===undefined? JSON.parse(localStorage.getItem(k)||"null"): localStorage.setItem(k, JSON.stringify(v));
+const todayTH = ()=> new Date().toLocaleDateString('th-TH',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const nowTimeTH = ()=> new Date().toLocaleTimeString('th-TH');
+const isoDate = (d=new Date()) => d.toISOString().slice(0,10);
+const yyyymm = (d=new Date()) => d.toISOString().slice(0,7);
+function toast(msg){ const t=document.createElement('div'); t.textContent=msg; Object.assign(t.style,{position:'fixed',right:'16px',bottom:'16px',background:'#0b122b',color:'#fff',padding:'8px 10px',borderRadius:'8px',zIndex:9999}); document.body.appendChild(t); setTimeout(()=>t.remove(),1600); }
+function clamp(n,min,max){ return Math.max(min, Math.min(max, Number(n||0))) }
+function escapeHTML(s){ return (s||'').replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])) }
+
+/* ====== Seed demo data ====== */
+// ใส่ seedDemo(), populateUsers() ตามโค้ดเดิม
+
+/* ====== Network Gate + Login ====== */
+// ใส่ testNetwork(), tryLocalToken(), getPublicIP(), ipAllowed(), ipNum() และ login handlers
+
+/* ====== EMPLOYEE Dashboard ====== */
+// renderEmployee(), event listener สำหรับ +1/-1, check-in/out, renderEmpFeedback
+
+/* ====== MANAGER Dashboard ====== */
+// renderManager(), renderInbox(), evalFormHTML(), submitEvaluation(), btnSaveGoal, btnLoadGoal, btnFilter, btnClearFilter, btnSavePay, btnSaveNet
+
+/* ====== Payroll calculation ====== */
+// calcPayroll(), renderPayrollBox(), btnEmpPay, btnPayroll
+
+/* ====== Render by role ====== */
+function renderByRole(){
+  const s=LS('cb_session');
+  if(!s){ $('empDash').style.display='none'; $('mgrDash').style.display='none'; return; }
+  if(s.role==='Manager'){ renderManager(); }
+  else{ renderEmployee(); }
+}
+const sess=LS('cb_session'); if(sess) renderByRole();
+
+/* ====== Seed / Clear buttons ====== */
+$('btnSeed')?.addEventListener('click', ()=>{ seedDemo(); populateUsers(); toast('เติมข้อมูลตัวอย่างแล้ว'); });
+$('btnClear')?.addEventListener('click', ()=>{ localStorage.clear(); location.reload(); });
+</script>
+</body>
+</html>
